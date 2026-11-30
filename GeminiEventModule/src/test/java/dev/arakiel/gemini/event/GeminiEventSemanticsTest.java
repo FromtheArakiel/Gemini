@@ -1,6 +1,7 @@
 package dev.arakiel.gemini.event;
 
 import dev.arakiel.gemini.event.client.RenderGuiLayerEvent;
+import dev.arakiel.gemini.event.client.RenderHighlightEvent;
 import dev.arakiel.gemini.event.client.RenderLevelStageEvent;
 import dev.arakiel.gemini.event.client.RenderTooltipEvent;
 import dev.arakiel.gemini.event.combat.CriticalHitEvent;
@@ -23,6 +24,8 @@ class GeminiEventSemanticsTest {
         assertFalse(RenderLevelStageEvent.class.isAnnotationPresent(Cancelable.class));
         assertTrue(RenderGuiLayerEvent.Pre.class.isAnnotationPresent(Cancelable.class));
         assertFalse(RenderGuiLayerEvent.Post.class.isAnnotationPresent(Cancelable.class));
+        assertTrue(RenderHighlightEvent.Block.class.isAnnotationPresent(Cancelable.class));
+        assertFalse(RenderHighlightEvent.Entity.class.isAnnotationPresent(Cancelable.class));
         assertFalse(RenderTooltipEvent.Color.class.isAnnotationPresent(Cancelable.class));
     }
 

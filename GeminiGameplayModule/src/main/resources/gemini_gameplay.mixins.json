@@ -10,7 +10,7 @@
 		"tweak.LightningBoltMixin"
 	],
 	"client": [
-		"client.mixin.tweak.LocalPlayerMixin"
+		"client.tweak.LocalPlayerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

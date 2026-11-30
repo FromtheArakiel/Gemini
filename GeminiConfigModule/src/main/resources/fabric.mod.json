@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "gemini_config",
+	"id": "gemini-config",
 	"version": "${version}",
 	"name": "Gemini Config",
 	"description": "Gemini TOML configuration and client configuration UI.",
@@ -18,7 +18,7 @@
 		]
 	},
 	"depends": {
-		"gemini": ">=1.0.6",
+		"gemini": ">=2.0.0",
 		"minecraft": "~1.21.1",
 		"fabric-api": "*"
 	},

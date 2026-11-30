@@ -1,7 +1,7 @@
 apply from: rootProject.file('gradle/gemini-module.gradle')
 
 base {
-	archivesName = 'gemini_registration'
+	archivesName = 'gemini-registration'
 }
 
 dependencies {

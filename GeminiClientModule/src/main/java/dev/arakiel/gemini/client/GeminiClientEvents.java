@@ -15,10 +15,14 @@ import dev.arakiel.gemini.event.client.RegisterClientCommandsEvent;
 import dev.arakiel.gemini.event.client.RegisterClientReloadListenersEvent;
 import dev.arakiel.gemini.event.client.RegisterColorHandlersEvent;
 import dev.arakiel.gemini.event.client.RegisterEntityRenderersEvent;
+import dev.arakiel.gemini.event.client.RegisterGuiLayersEvent;
+import dev.arakiel.gemini.event.client.RegisterItemDecorationsEvent;
 import dev.arakiel.gemini.event.client.ModelEvent;
 import dev.arakiel.gemini.event.client.RegisterShadersEvent;
 import dev.arakiel.gemini.event.client.RecipesUpdatedEvent;
 import dev.arakiel.gemini.event.client.ScreenEvent;
+import dev.arakiel.gemini.event.internal.GeminiGuiLayerRuntime;
+import dev.arakiel.gemini.event.internal.GeminiItemDecorationRuntime;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
@@ -41,6 +45,9 @@ import net.minecraft.client.model.geom.EntityModelSet;
 import dev.arakiel.gemini.event.entity.player.PlayerTickEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -151,24 +158,35 @@ public final class GeminiClientEvents {
         });
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registries) ->
                 GeminiEvents.post(new RegisterClientCommandsEvent(dispatcher)));
+        WorldRenderEvents.AFTER_SETUP.register(context ->
+                postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_SKY));
         WorldRenderEvents.BEFORE_ENTITIES.register(context ->
-                postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS));
-        WorldRenderEvents.AFTER_ENTITIES.register(context ->
-                postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_ENTITIES));
-        WorldRenderEvents.AFTER_TRANSLUCENT.register(context ->
-                postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS));
-        WorldRenderEvents.LAST.register(context ->
-                postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_LEVEL));
-        WorldRenderEvents.BLOCK_OUTLINE.register((context, outline) -> {
-            if (context.matrixStack() == null) {
+                postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_CUTOUT_BLOCKS));
+        WorldRenderEvents.AFTER_ENTITIES.register(context -> {
+            postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES);
+            postEntityHighlight(context);
+        });
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(context -> {
+            postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS);
+            postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_PARTICLES);
+        });
+        WorldRenderEvents.LAST.register(context -> {
+            postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_WEATHER);
+            postRenderLevelStage(context, RenderLevelStageEvent.Stage.AFTER_LEVEL);
+        });
+        WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((context, hit) -> {
+            if (!(hit instanceof BlockHitResult blockHit)
+                    || context.matrixStack() == null
+                    || context.consumers() == null) {
                 return true;
             }
-            RenderHighlightEvent event = new RenderHighlightEvent(
-                    context.matrixStack(),
+            RenderHighlightEvent.Block event = new RenderHighlightEvent.Block(
+                    context.worldRenderer(),
                     context.camera(),
-                    RenderHighlightEvent.Phase.BLOCK,
-                    null,
-                    null
+                    blockHit,
+                    context.tickCounter(),
+                    context.matrixStack(),
+                    context.consumers()
             );
             GeminiEvents.post(event);
             return !event.isCanceled();
@@ -253,6 +271,14 @@ public final class GeminiClientEvents {
     }
 
     private static void postClientRegistrations(Minecraft client) {
+        RegisterGuiLayersEvent guiLayers = new RegisterGuiLayersEvent();
+        GeminiEvents.post(guiLayers);
+        GeminiGuiLayerRuntime.install(guiLayers);
+
+        RegisterItemDecorationsEvent itemDecorations = new RegisterItemDecorationsEvent();
+        GeminiEvents.post(itemDecorations);
+        GeminiItemDecorationRuntime.install(itemDecorations);
+
         RegisterMenuScreensEvent menuScreens = new RegisterMenuScreensEvent();
         GeminiEvents.post(menuScreens);
         for (var registration : menuScreens.getRegistrations()) {
@@ -323,6 +349,23 @@ public final class GeminiClientEvents {
                     stage
             ));
         }
+    }
+
+    private static void postEntityHighlight(WorldRenderContext context) {
+        HitResult target = Minecraft.getInstance().hitResult;
+        if (!(target instanceof EntityHitResult entityHit)
+                || context.matrixStack() == null
+                || context.consumers() == null) {
+            return;
+        }
+        GeminiEvents.post(new RenderHighlightEvent.Entity(
+                context.worldRenderer(),
+                context.camera(),
+                entityHit,
+                context.tickCounter(),
+                context.matrixStack(),
+                context.consumers()
+        ));
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})

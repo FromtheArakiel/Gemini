@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "gemini_component",
+	"id": "gemini-component",
 	"version": "${version}",
 	"name": "Gemini Component",
 	"description": "Gemini data components and lifecycle synchronization.",
@@ -69,7 +69,7 @@
 		}
 	},
 	"depends": {
-		"gemini": ">=1.0.6",
+		"gemini": ">=2.0.0",
 		"minecraft": "~1.21.1",
 		"fabric-api": "*"
 	}

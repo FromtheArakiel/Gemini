@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "gemini_client",
+	"id": "gemini-client",
 	"version": "${version}",
 	"name": "Gemini Client",
 	"description": "Gemini client lifecycle and client event bridge.",
@@ -12,8 +12,8 @@
 		]
 	},
 	"depends": {
-		"gemini": ">=1.0.6",
-		"gemini_event": ">=1.0.6",
+		"gemini": ">=2.0.0",
+		"gemini-event": ">=2.0.0",
 		"minecraft": "~1.21.1",
 		"fabric-api": "*"
 	}

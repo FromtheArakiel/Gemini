@@ -22,6 +22,7 @@ class RuntimeEventCoverageTest {
             "GeminiEventBus",
             "GeminiEventInitializer",
             "GeminiEvents",
+            "GeminiItemDecorator",
             "GeminiServerReloadBridge",
             "FurnaceBurnTimeEvent",
             "HasResult",
@@ -36,6 +37,7 @@ class RuntimeEventCoverageTest {
     void everyEventHasACompiledOrBridgedRuntimeEntry() throws IOException {
         Path moduleRoot = locateModuleRoot();
         String runtimeSources = readTree(moduleRoot.resolve("src/main/java/dev/arakiel/gemini/mixin"))
+                + readTree(moduleRoot.resolve("src/main/java/dev/arakiel/gemini/event/internal"))
                 + readTree(moduleRoot.resolve("src/main/java/dev/arakiel/gemini/event/bridge"))
                 + readTree(moduleRoot.resolve("src/main/java/dev/arakiel/gemini/event/resource"))
                 + readTree(moduleRoot.getParent().resolve("GeminiClientModule/src/main/java"));
@@ -97,7 +99,8 @@ class RuntimeEventCoverageTest {
 
         List.of(
                 "RenderGuiEventMixin",
-                "RenderGuiLayerEventMixin",
+                "RegisterGuiLayersEventMixin",
+                "RegisterItemDecorationsEventMixin",
                 "RenderTooltipEventMixin",
                 "RecipesUpdatedEventMixin",
                 "RegisterRecipeBookCategoriesEventMixin"

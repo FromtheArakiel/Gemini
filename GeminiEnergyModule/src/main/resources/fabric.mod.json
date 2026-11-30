@@ -1,14 +1,14 @@
 {
 	"schemaVersion": 1,
-	"id": "gemini_energy",
+	"id": "gemini-energy",
 	"version": "${version}",
 	"name": "Gemini Energy",
 	"description": "Gemini GE energy storage, source push distribution and Team Reborn compatibility.",
 	"license": "GPL-3.0-only",
 	"environment": "*",
 	"depends": {
-		"gemini": ">=1.0.6",
-		"gemini_capability": ">=1.0.6",
+		"gemini": ">=2.0.0",
+		"gemini-capability": ">=2.0.0",
 		"minecraft": "~1.21.1",
 		"fabric-api": "*"
 	},

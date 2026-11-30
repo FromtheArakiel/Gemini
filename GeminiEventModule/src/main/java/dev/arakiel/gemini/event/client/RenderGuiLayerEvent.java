@@ -4,6 +4,7 @@ import dev.arakiel.gemini.event.Cancelable;
 import dev.arakiel.gemini.event.GeminiEvent;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Objects;
@@ -15,17 +16,20 @@ public abstract class RenderGuiLayerEvent extends GeminiEvent {
     }
 
     private final GuiGraphics graphics;
-    private final ResourceLocation layer;
+    private final ResourceLocation name;
+    private final LayeredDraw.Layer layer;
     private final DeltaTracker deltaTracker;
     private final Phase phase;
 
     protected RenderGuiLayerEvent(
             GuiGraphics graphics,
-            ResourceLocation layer,
             DeltaTracker deltaTracker,
+            ResourceLocation name,
+            LayeredDraw.Layer layer,
             Phase phase
     ) {
         this.graphics = Objects.requireNonNull(graphics, "graphics");
+        this.name = Objects.requireNonNull(name, "name");
         this.layer = Objects.requireNonNull(layer, "layer");
         this.deltaTracker = Objects.requireNonNull(deltaTracker, "deltaTracker");
         this.phase = Objects.requireNonNull(phase, "phase");
@@ -35,7 +39,11 @@ public abstract class RenderGuiLayerEvent extends GeminiEvent {
         return this.graphics;
     }
 
-    public ResourceLocation getLayer() {
+    public ResourceLocation getName() {
+        return this.name;
+    }
+
+    public LayeredDraw.Layer getLayer() {
         return this.layer;
     }
 
@@ -49,14 +57,24 @@ public abstract class RenderGuiLayerEvent extends GeminiEvent {
 
     @Cancelable
     public static final class Pre extends RenderGuiLayerEvent {
-        public Pre(GuiGraphics graphics, ResourceLocation layer, DeltaTracker deltaTracker) {
-            super(graphics, layer, deltaTracker, Phase.PRE);
+        public Pre(
+                GuiGraphics graphics,
+                DeltaTracker deltaTracker,
+                ResourceLocation name,
+                LayeredDraw.Layer layer
+        ) {
+            super(graphics, deltaTracker, name, layer, Phase.PRE);
         }
     }
 
     public static final class Post extends RenderGuiLayerEvent {
-        public Post(GuiGraphics graphics, ResourceLocation layer, DeltaTracker deltaTracker) {
-            super(graphics, layer, deltaTracker, Phase.POST);
+        public Post(
+                GuiGraphics graphics,
+                DeltaTracker deltaTracker,
+                ResourceLocation name,
+                LayeredDraw.Layer layer
+        ) {
+            super(graphics, deltaTracker, name, layer, Phase.POST);
         }
     }
 }

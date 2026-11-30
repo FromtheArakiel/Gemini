@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "gemini_gameplay",
+	"id": "gemini-gameplay",
 	"version": "${version}",
 	"name": "Gemini Gameplay",
 	"description": "Gemini attributes, combat, explosion and gameplay extensions.",
@@ -15,8 +15,8 @@
 		"gemini_gameplay.mixins.json"
 	],
 	"depends": {
-		"gemini": ">=1.0.6",
-		"gemini_event": ">=1.0.6",
+		"gemini": ">=2.0.0",
+		"gemini-event": ">=2.0.0",
 		"minecraft": "~1.21.1",
 		"fabric-api": "*"
 	}

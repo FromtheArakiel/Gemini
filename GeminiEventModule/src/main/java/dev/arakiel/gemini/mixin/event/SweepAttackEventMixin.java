@@ -7,7 +7,6 @@ import dev.arakiel.gemini.event.internal.GeminiAttackContext;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -16,12 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Player.class)
 public abstract class SweepAttackEventMixin {
-    @Shadow
-    public float walkDist;
-
-    @Shadow
-    public float walkDistO;
-
     @Unique
     private Entity gemini$sweepTarget;
 
@@ -47,6 +40,7 @@ public abstract class SweepAttackEventMixin {
     )
     private void gemini$sweepAttackSetup(Entity target, CallbackInfo callback) {
         Player player = (Player) (Object) this;
+        Entity entity = (Entity) (Object) this;
         this.gemini$attackStrength = player.getAttackStrengthScale(0.5F);
         CriticalHitEvent critical = ((GeminiAttackContext) (Object) this).gemini$getCriticalHitEvent();
         boolean critBlocksSweep = critical != null
@@ -56,7 +50,7 @@ public abstract class SweepAttackEventMixin {
                 && !critBlocksSweep
                 && !player.isSprinting()
                 && player.onGround()
-                && this.walkDist - this.walkDistO < player.getSpeed();
+                && entity.walkDist - entity.walkDistO < player.getSpeed();
         SweepAttackEvent event = new SweepAttackEvent(player, target, vanillaSweep);
         GeminiEvents.post(event);
         this.gemini$sweepEvent = event;

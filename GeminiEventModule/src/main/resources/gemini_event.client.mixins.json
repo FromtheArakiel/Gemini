@@ -11,8 +11,9 @@
 		"client.event.MinecraftScreenEventMixin",
 		"client.event.RecipesUpdatedEventMixin",
 		"client.event.RenderGuiEventMixin",
-		"client.event.RenderGuiLayerEventMixin",
 		"client.event.RenderTooltipEventMixin",
+		"client.event.RegisterGuiLayersEventMixin",
+		"client.event.RegisterItemDecorationsEventMixin",
 		"client.event.RegisterRecipeBookCategoriesEventMixin",
 		"client.event.TextureAtlasStitchedEventMixin"
 	],

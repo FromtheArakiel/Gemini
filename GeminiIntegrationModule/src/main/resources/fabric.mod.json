@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "gemini_integration",
+	"id": "gemini-integration",
 	"version": "${version}",
 	"name": "Gemini Integration",
 	"description": "Gemini optional mod integration discovery.",
@@ -15,7 +15,7 @@
 		]
 	},
 	"depends": {
-		"gemini": ">=1.0.6",
+		"gemini": ">=2.0.0",
 		"minecraft": "~1.21.1",
 		"fabric-api": "*"
 	}

@@ -1,4 +1,4 @@
-package dev.arakiel.gemini.client.mixin.tweak;
+package dev.arakiel.gemini.mixin.client.tweak;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

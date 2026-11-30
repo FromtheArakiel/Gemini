@@ -14,17 +14,17 @@ class GeminiGameplayModuleTest {
     @Test
     void metadataDeclaresSharedModuleWithMainEntrypoint() throws IOException {
         String metadata = resource("fabric.mod.json");
-        assertTrue(metadata.contains("\"id\": \"gemini_gameplay\""));
+        assertTrue(metadata.contains("\"id\": \"gemini-gameplay\""));
         assertTrue(metadata.contains("\"environment\": \"*\""));
         assertTrue(metadata.contains("dev.arakiel.gemini.gameplay.GeminiGameplayInitializer"));
-        assertTrue(metadata.contains("\"gemini_event\": "));
+        assertTrue(metadata.contains("\"gemini-event\": "));
     }
 
     @Test
     void clientMixinIsIsolatedToClientConfiguration() throws IOException {
         String mixins = resource("gemini_gameplay.mixins.json");
         assertTrue(mixins.contains("\"client\": ["));
-        assertTrue(mixins.contains("client.mixin.tweak.LocalPlayerMixin"));
+        assertTrue(mixins.contains("client.tweak.LocalPlayerMixin"));
         assertFalse(
                 mixins.substring(mixins.indexOf("\"mixins\": ["), mixins.indexOf("\"client\": ["))
                         .contains("LocalPlayerMixin")
@@ -34,7 +34,7 @@ class GeminiGameplayModuleTest {
     @Test
     void clientMixinClassIsPackagedUnderClientNamespace() {
         assertNotNull(ClassLoader.getSystemResource(
-                "dev/arakiel/gemini/client/mixin/tweak/LocalPlayerMixin.class"
+                "dev/arakiel/gemini/mixin/client/tweak/LocalPlayerMixin.class"
         ));
     }
 

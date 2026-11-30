@@ -22,7 +22,7 @@ public abstract class PlayerEnchantItemEventMixin {
     public int[] costs;
 
     @Inject(method = "clickMenuButton", at = @At("HEAD"), cancellable = true)
-    private void gemini$playerEnchant(int index, Player player, CallbackInfoReturnable<Boolean> callback) {
+    private void gemini$playerEnchant(Player player, int index, CallbackInfoReturnable<Boolean> callback) {
         int levels = index >= 0 && index < this.costs.length ? this.costs[index] : 0;
         PlayerEnchantItemEvent event = new PlayerEnchantItemEvent(
                 player,

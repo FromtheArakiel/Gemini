@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "gemini_locate",
+	"id": "gemini-locate",
 	"version": "${version}",
 	"name": "Gemini Locate",
 	"description": "Gemini asynchronous structure and biome location.",
@@ -15,8 +15,8 @@
 		"gemini_locate.mixins.json"
 	],
 	"depends": {
-		"gemini": ">=1.0.6",
-		"gemini_config": ">=1.0.6",
+		"gemini": ">=2.0.0",
+		"gemini-config": ">=2.0.0",
 		"minecraft": "~1.21.1",
 		"fabric-api": "*"
 	}

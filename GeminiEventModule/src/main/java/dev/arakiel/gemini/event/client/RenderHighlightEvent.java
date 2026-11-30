@@ -4,56 +4,97 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.arakiel.gemini.event.Cancelable;
 import dev.arakiel.gemini.event.GeminiEvent;
 import net.minecraft.client.Camera;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 
 import java.util.Objects;
 
-@Cancelable
-public class RenderHighlightEvent extends GeminiEvent {
-    public enum Phase {
-        BLOCK,
-        ENTITY
-    }
-
-    private final PoseStack poseStack;
+public abstract class RenderHighlightEvent extends GeminiEvent {
+    private final LevelRenderer levelRenderer;
     private final Camera camera;
-    private final Phase phase;
-    private final @Nullable BlockHitResult blockHit;
-    private final @Nullable Entity entity;
+    private final HitResult target;
+    private final DeltaTracker deltaTracker;
+    private final PoseStack poseStack;
+    private final MultiBufferSource multiBufferSource;
 
-    public RenderHighlightEvent(
-            PoseStack poseStack,
+    protected RenderHighlightEvent(
+            LevelRenderer levelRenderer,
             Camera camera,
-            Phase phase,
-            @Nullable BlockHitResult blockHit,
-            @Nullable Entity entity
+            HitResult target,
+            DeltaTracker deltaTracker,
+            PoseStack poseStack,
+            MultiBufferSource multiBufferSource
     ) {
-        this.poseStack = Objects.requireNonNull(poseStack, "poseStack");
+        this.levelRenderer = Objects.requireNonNull(levelRenderer, "levelRenderer");
         this.camera = Objects.requireNonNull(camera, "camera");
-        this.phase = Objects.requireNonNull(phase, "phase");
-        this.blockHit = blockHit;
-        this.entity = entity;
+        this.target = Objects.requireNonNull(target, "target");
+        this.deltaTracker = Objects.requireNonNull(deltaTracker, "deltaTracker");
+        this.poseStack = Objects.requireNonNull(poseStack, "poseStack");
+        this.multiBufferSource = Objects.requireNonNull(multiBufferSource, "multiBufferSource");
     }
 
-    public PoseStack getPoseStack() {
-        return this.poseStack;
+    public LevelRenderer getLevelRenderer() {
+        return this.levelRenderer;
     }
 
     public Camera getCamera() {
         return this.camera;
     }
 
-    public Phase getPhase() {
-        return this.phase;
+    public HitResult getTarget() {
+        return this.target;
     }
 
-    public @Nullable BlockHitResult getBlockHit() {
-        return this.blockHit;
+    public DeltaTracker getDeltaTracker() {
+        return this.deltaTracker;
     }
 
-    public @Nullable Entity getEntity() {
-        return this.entity;
+    public PoseStack getPoseStack() {
+        return this.poseStack;
+    }
+
+    public MultiBufferSource getMultiBufferSource() {
+        return this.multiBufferSource;
+    }
+
+    @Cancelable
+    public static final class Block extends RenderHighlightEvent {
+        public Block(
+                LevelRenderer levelRenderer,
+                Camera camera,
+                BlockHitResult target,
+                DeltaTracker deltaTracker,
+                PoseStack poseStack,
+                MultiBufferSource multiBufferSource
+        ) {
+            super(levelRenderer, camera, target, deltaTracker, poseStack, multiBufferSource);
+        }
+
+        @Override
+        public BlockHitResult getTarget() {
+            return (BlockHitResult) super.getTarget();
+        }
+    }
+
+    public static final class Entity extends RenderHighlightEvent {
+        public Entity(
+                LevelRenderer levelRenderer,
+                Camera camera,
+                EntityHitResult target,
+                DeltaTracker deltaTracker,
+                PoseStack poseStack,
+                MultiBufferSource multiBufferSource
+        ) {
+            super(levelRenderer, camera, target, deltaTracker, poseStack, multiBufferSource);
+        }
+
+        @Override
+        public EntityHitResult getTarget() {
+            return (EntityHitResult) super.getTarget();
+        }
     }
 }

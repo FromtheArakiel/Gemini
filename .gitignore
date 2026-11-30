@@ -39,13 +39,15 @@ guide.md
 .vscode/
 bin/
 **/bin/
+!bin/
+!bin/*.exe
 .classpath
 .project
 
 # OS
 *.DS_Store
 Thumbs.db
-.codex-client-p1/
+bin/
 
 # Runtime diagnostics
 *.log

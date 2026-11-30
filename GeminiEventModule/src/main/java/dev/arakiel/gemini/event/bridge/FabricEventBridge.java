@@ -30,28 +30,22 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.InteractionResult;
 
 public final class FabricEventBridge {
-    private static volatile MinecraftServer server;
-
     private FabricEventBridge() {
     }
 
     public static void register() {
         ServerLifecycleEvents.SERVER_STARTING.register(server ->
                 GeminiEvents.post(new ServerLifecycleEvent(server, ServerLifecycleEvent.Stage.STARTING)));
-        ServerLifecycleEvents.SERVER_STARTING.register(current -> FabricEventBridge.server = current);
         ServerLifecycleEvents.SERVER_STARTED.register(current -> {
-            FabricEventBridge.server = current;
             GeminiEvents.post(new ServerLifecycleEvent(current, ServerLifecycleEvent.Stage.STARTED));
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(current ->
                 GeminiEvents.post(new ServerLifecycleEvent(current, ServerLifecycleEvent.Stage.STOPPING)));
         ServerLifecycleEvents.SERVER_STOPPED.register(current -> {
             GeminiEvents.post(new ServerLifecycleEvent(current, ServerLifecycleEvent.Stage.STOPPED));
-            FabricEventBridge.server = null;
         });
 
         ServerLifecycleEvents.BEFORE_SAVE.register((server, flush, force) ->
@@ -106,10 +100,9 @@ public final class FabricEventBridge {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) ->
                 GeminiEvents.post(new RegisterCommandsEvent(
-                        requireServer(),
                         dispatcher,
-                        requireServer().registryAccess(),
-                        environment
+                        environment,
+                        context
                 )));
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) ->
                 GeminiEvents.post(new DatapackSyncEvent(player, joined)));
@@ -126,11 +119,4 @@ public final class FabricEventBridge {
         });
     }
 
-    private static MinecraftServer requireServer() {
-        MinecraftServer current = FabricEventBridge.server;
-        if (current == null) {
-            throw new IllegalStateException("Gemini command registration requires an active server");
-        }
-        return current;
-    }
 }

@@ -14,19 +14,19 @@ independent nested Fabric mods with their own mod IDs, metadata and tests.
 | Project | Mod ID | Java package |
 | --- | --- | --- |
 | `GeminiBase` | `gemini` | `dev.arakiel.gemini` |
-| `GeminiRegistrationModule` | `gemini_registration` | `dev.arakiel.gemini.registration` |
-| `GeminiEnergyModule` | `gemini_energy` | `dev.arakiel.gemini.energy` |
-| `GeminiEventModule` | `gemini_event` | `dev.arakiel.gemini.event` |
-| `GeminiNetworkModule` | `gemini_network` | `dev.arakiel.gemini.network` |
-| `GeminiComponentModule` | `gemini_component` | `dev.arakiel.gemini.component` |
-| `GeminiCapabilityModule` | `gemini_capability` | `dev.arakiel.gemini.capability` |
-| `GeminiConfigModule` | `gemini_config` | `dev.arakiel.gemini.config` |
-| `GeminiLocateModule` | `gemini_locate` | `dev.arakiel.gemini.locate` |
-| `GeminiGameplayModule` | `gemini_gameplay` | `dev.arakiel.gemini.attribute`, `.combat`, `.explosion`, `.tweak` |
-| `GeminiIntegrationModule` | `gemini_integration` | `dev.arakiel.gemini.integration` |
-| `GeminiClientModule` | `gemini_client` | `dev.arakiel.gemini.client` |
-| `GeminiTabModule` | `gemini_tab` | `dev.arakiel.gemini.tab` |
-| `GeminiCreativeModule` | `gemini_creative` | `dev.arakiel.gemini.creative` |
+| `GeminiRegistrationModule` | `gemini-registration` | `dev.arakiel.gemini.registration` |
+| `GeminiEnergyModule` | `gemini-energy` | `dev.arakiel.gemini.energy` |
+| `GeminiEventModule` | `gemini-event` | `dev.arakiel.gemini.event` |
+| `GeminiNetworkModule` | `gemini-network` | `dev.arakiel.gemini.network` |
+| `GeminiComponentModule` | `gemini-component` | `dev.arakiel.gemini.component` |
+| `GeminiCapabilityModule` | `gemini-capability` | `dev.arakiel.gemini.capability` |
+| `GeminiConfigModule` | `gemini-config` | `dev.arakiel.gemini.config` |
+| `GeminiLocateModule` | `gemini-locate` | `dev.arakiel.gemini.locate` |
+| `GeminiGameplayModule` | `gemini-gameplay` | `dev.arakiel.gemini.attribute`, `.combat`, `.explosion`, `.tweak` |
+| `GeminiIntegrationModule` | `gemini-integration` | `dev.arakiel.gemini.integration` |
+| `GeminiClientModule` | `gemini-client` | `dev.arakiel.gemini.client` |
+| `GeminiTabModule` | `gemini-tab` | `dev.arakiel.gemini.tab` |
+| `GeminiCreativeModule` | `gemini-creative` | `dev.arakiel.gemini.creative` |
 
 Module dependencies:
 

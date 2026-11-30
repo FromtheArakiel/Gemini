@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "gemini_tab",
+	"id": "gemini-tab",
 	"version": "${version}",
 	"name": "Gemini Tab",
 	"description": "Gemini inventory tab system.",
@@ -18,7 +18,7 @@
 		}
 	],
 	"depends": {
-		"gemini": ">=1.0.6",
+		"gemini": ">=2.0.0",
 		"minecraft": "~1.21.1",
 		"fabric-api": "*"
 	}

@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "gemini_event",
+	"id": "gemini-event",
 	"version": "${version}",
 	"name": "Gemini Event",
 	"description": "Gemini event contracts and platform bridges.",
@@ -19,7 +19,7 @@
 		}
 	],
 	"depends": {
-		"gemini": ">=1.0.6",
+		"gemini": ">=2.0.0",
 		"minecraft": "~1.21.1",
 		"fabric-api": "*"
 	}

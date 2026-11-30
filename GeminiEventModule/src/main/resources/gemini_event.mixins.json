@@ -104,6 +104,7 @@
 		"event.PlayerWakeUpEventMixin",
 		"event.PotionBrewEventMixin",
 		"event.ProjectileMixin",
+		"event.RandomStrollGoalAccessor",
 		"event.RegisterBrewingRecipesEventMixin",
 		"event.RegisterSpawnPlacementsEventMixin",
 		"event.ResultSlotMixin",
