@@ -25,7 +25,8 @@ public abstract class ItemTooltipMixin {
             TooltipFlag flags,
             CallbackInfoReturnable<List<Component>> callback
     ) {
-        List<Component> lines = new ArrayList<>(callback.getReturnValue());
+        List<Component> original = callback.getReturnValue();
+        List<Component> lines = original == null ? new ArrayList<>() : new ArrayList<>(original);
         ItemTooltipEvent event = new ItemTooltipEvent(
                 (ItemStack) (Object) this,
                 player,

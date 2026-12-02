@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 
 public final class GeminiEventBus {
@@ -21,6 +22,7 @@ public final class GeminiEventBus {
     private final Map<Class<? extends GeminiEvent>, List<Registration>> registrations = new ConcurrentHashMap<>();
     private final Map<Object, List<Registration>> owners = new IdentityHashMap<>();
     private final Map<Class<?>, Registration[]> listenerCache = new ConcurrentHashMap<>();
+    private final Map<ListenerFailureKey, AtomicLong> listenerFailures = new ConcurrentHashMap<>();
     private volatile boolean active = true;
 
     public void start() {
@@ -152,7 +154,27 @@ public final class GeminiEventBus {
             try {
                 registration.listener().invoke(event);
             } catch (Throwable throwable) {
-                LOGGER.error("Error while dispatching {} to a listener", event.getClass().getName(), throwable);
+                ListenerFailureKey key = new ListenerFailureKey(
+                        System.identityHashCode(registration.owner()),
+                        registration.eventType(),
+                        registration.priority()
+                );
+                long failures = this.listenerFailures
+                        .computeIfAbsent(key, ignored -> new AtomicLong())
+                        .incrementAndGet();
+                if (failures == 1L) {
+                    LOGGER.error(
+                            "Listener failed while dispatching {}; repeated failures will be summarized",
+                            event.getClass().getName(),
+                            throwable
+                    );
+                } else if (failures % 1000L == 0L) {
+                    LOGGER.warn(
+                            "Listener for {} has failed {} times; suppressing repeated stack traces",
+                            event.getClass().getName(),
+                            failures
+                    );
+                }
             }
         }
         return event;
@@ -204,6 +226,13 @@ public final class GeminiEventBus {
             EventPriority priority,
             boolean receiveCanceled,
             EventListener listener
+    ) {
+    }
+
+    private record ListenerFailureKey(
+            int ownerIdentity,
+            Class<? extends GeminiEvent> eventType,
+            EventPriority priority
     ) {
     }
 

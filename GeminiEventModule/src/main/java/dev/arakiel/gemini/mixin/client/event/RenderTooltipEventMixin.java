@@ -89,14 +89,21 @@ public abstract class RenderTooltipEventMixin {
             int y,
             CallbackInfo callback
     ) {
+        if (font == null || lines == null) {
+            return;
+        }
         List<Either<FormattedText, TooltipComponent>> elements = new ArrayList<>(lines.size() + 1);
         for (Component line : lines) {
-            elements.add(Either.left(line));
+            if (line != null) {
+                elements.add(Either.left(line));
+            }
         }
-        image.ifPresent(component -> elements.add(
-                elements.isEmpty() ? 0 : 1,
-                Either.right(component)
-        ));
+        if (image != null) {
+            image.filter(component -> component != null).ifPresent(component -> elements.add(
+                    elements.isEmpty() ? 0 : 1,
+                    Either.right(component)
+            ));
+        }
 
         RenderTooltipEvent.GatherComponents event = new RenderTooltipEvent.GatherComponents(
                 gemini$tooltipStack(),
@@ -112,10 +119,12 @@ public abstract class RenderTooltipEventMixin {
         }
 
         List<ClientTooltipComponent> components = event.getTooltipElements().stream()
+                .filter(element -> element != null)
                 .map(element -> element.map(
                         RenderTooltipEventMixin::gemini$createTextComponent,
                         ClientTooltipComponent::create
                 ))
+                .filter(component -> component != null)
                 .toList();
         this.renderTooltipInternal(font, components, x, y, DefaultTooltipPositioner.INSTANCE);
         callback.cancel();
@@ -131,7 +140,7 @@ public abstract class RenderTooltipEventMixin {
             ClientTooltipPositioner positioner,
             CallbackInfo callback
     ) {
-        if (components.isEmpty()) {
+        if (font == null || components == null || components.isEmpty() || positioner == null) {
             return;
         }
 
@@ -155,6 +164,9 @@ public abstract class RenderTooltipEventMixin {
         int width = 0;
         int height = components.size() == 1 ? -2 : 0;
         for (ClientTooltipComponent component : components) {
+            if (component == null) {
+                continue;
+            }
             width = Math.max(width, component.getWidth(pre.getFont()));
             height += component.getHeight();
         }
@@ -169,6 +181,9 @@ public abstract class RenderTooltipEventMixin {
                 tooltipWidth,
                 tooltipHeight
         );
+        if (positioned == null) {
+            return;
+        }
         int tooltipX = positioned.x();
         int tooltipY = positioned.y();
 
@@ -200,6 +215,9 @@ public abstract class RenderTooltipEventMixin {
         int textY = tooltipY;
         for (int index = 0; index < components.size(); index++) {
             ClientTooltipComponent component = components.get(index);
+            if (component == null) {
+                continue;
+            }
             component.renderText(
                     pre.getFont(),
                     tooltipX,
@@ -213,6 +231,9 @@ public abstract class RenderTooltipEventMixin {
         int imageY = tooltipY;
         for (int index = 0; index < components.size(); index++) {
             ClientTooltipComponent component = components.get(index);
+            if (component == null) {
+                continue;
+            }
             component.renderImage(pre.getFont(), tooltipX, imageY, graphics);
             imageY += component.getHeight() + (index == 0 ? 2 : 0);
         }

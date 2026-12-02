@@ -16,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -43,7 +42,9 @@ public abstract class RegisterRecipeBookCategoriesEventMixin {
         RegisterRecipeBookCategoriesEvent event = new RegisterRecipeBookCategoriesEvent();
         GeminiEvents.post(event);
         Map<RecipeBookCategories, List<RecipeBookCategories>> aggregate =
-                new LinkedHashMap<>(AGGREGATE_CATEGORIES);
+                AGGREGATE_CATEGORIES == null
+                        ? new LinkedHashMap<>()
+                        : new LinkedHashMap<>(AGGREGATE_CATEGORIES);
         for (RegisterRecipeBookCategoriesEvent.AggregateRegistration registration
                 : event.getAggregateRegistrations()) {
             aggregate.put(registration.category(), new ArrayList<>(registration.categories()));

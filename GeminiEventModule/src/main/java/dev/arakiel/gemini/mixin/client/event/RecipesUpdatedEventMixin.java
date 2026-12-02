@@ -14,6 +14,8 @@ public abstract class RecipesUpdatedEventMixin {
     @Inject(method = "handleUpdateRecipes", at = @At("RETURN"))
     private void gemini$recipesUpdated(ClientboundUpdateRecipesPacket packet, CallbackInfo callback) {
         ClientPacketListener listener = (ClientPacketListener) (Object) this;
-        GeminiEvents.post(new RecipesUpdatedEvent(listener.getRecipeManager()));
+        if (listener.getRecipeManager() != null) {
+            GeminiEvents.post(new RecipesUpdatedEvent(listener.getRecipeManager()));
+        }
     }
 }

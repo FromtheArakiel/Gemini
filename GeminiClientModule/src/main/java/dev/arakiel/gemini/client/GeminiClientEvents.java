@@ -84,6 +84,9 @@ public final class GeminiClientEvents {
             GeminiEvents.post(registerModels);
             context.addModels(registerModels.getAdditionalModels());
             context.modifyModelAfterBake().register((model, bakeContext) -> {
+                if (model == null || bakeContext == null || bakeContext.resourceId() == null) {
+                    return model;
+                }
                 ModelEvent modify = new ModelEvent(
                         ModelEvent.Phase.MODIFY_BAKING_RESULT,
                         new ArrayList<>(),
@@ -176,6 +179,10 @@ public final class GeminiClientEvents {
         });
         WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((context, hit) -> {
             if (!(hit instanceof BlockHitResult blockHit)
+                    || context == null
+                    || context.worldRenderer() == null
+                    || context.camera() == null
+                    || context.tickCounter() == null
                     || context.matrixStack() == null
                     || context.consumers() == null) {
                 return true;
@@ -339,21 +346,31 @@ public final class GeminiClientEvents {
             WorldRenderContext context,
             RenderLevelStageEvent.Stage stage
     ) {
-        if (context.matrixStack() != null && context.frustum() != null) {
-            GeminiEvents.post(new RenderLevelStageEvent(
-                    context.worldRenderer(),
-                    context.matrixStack(),
-                    context.camera(),
-                    context.frustum(),
-                    context.tickCounter().getGameTimeDeltaPartialTick(false),
-                    stage
-            ));
+        if (context == null
+                || context.worldRenderer() == null
+                || context.camera() == null
+                || context.tickCounter() == null
+                || context.matrixStack() == null
+                || context.frustum() == null) {
+            return;
         }
+        GeminiEvents.post(new RenderLevelStageEvent(
+                context.worldRenderer(),
+                context.matrixStack(),
+                context.camera(),
+                context.frustum(),
+                context.tickCounter().getGameTimeDeltaPartialTick(false),
+                stage
+        ));
     }
 
     private static void postEntityHighlight(WorldRenderContext context) {
         HitResult target = Minecraft.getInstance().hitResult;
         if (!(target instanceof EntityHitResult entityHit)
+                || context == null
+                || context.worldRenderer() == null
+                || context.camera() == null
+                || context.tickCounter() == null
                 || context.matrixStack() == null
                 || context.consumers() == null) {
             return;
