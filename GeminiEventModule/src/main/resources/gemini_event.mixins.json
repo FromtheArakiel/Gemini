@@ -11,6 +11,7 @@
 		"event.ArmorHurtEventMixin",
 		"event.ArrowLooseEventMixin",
 		"event.ArrowNockEventMixin",
+		"event.AttributeSupplierAccessor",
 		"event.BabyEntitySpawnEventMixin",
 		"event.BlockDropsMixin",
 		"event.BonemealEventMixin",

@@ -4,11 +4,8 @@ import dev.arakiel.gemini.event.GeminiEvents;
 import dev.arakiel.gemini.event.entity.EntityAttributeModificationEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
-import net.minecraft.core.Holder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
@@ -19,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.lang.reflect.Field;
 
 @Mixin(DefaultAttributes.class)
 public abstract class EntityAttributeModificationEventMixin {
@@ -35,10 +31,17 @@ public abstract class EntityAttributeModificationEventMixin {
             EntityType<? extends LivingEntity> type,
             CallbackInfoReturnable<AttributeSupplier> callback
     ) {
-        if (gemini$attributesPosted) {
+        if (gemini$attributesPosted || SUPPLIERS == null) {
             return;
         }
-        gemini$attributesPosted = true;
+        gemini$buildModifiedSuppliers();
+    }
+
+    @Unique
+    private static synchronized void gemini$buildModifiedSuppliers() {
+        if (gemini$attributesPosted || SUPPLIERS == null) {
+            return;
+        }
         Map<EntityType<?>, AttributeSupplier.Builder> builders = new HashMap<>();
         SUPPLIERS.forEach((entityType, supplier) ->
                 builders.put(entityType, gemini$copyBuilder(supplier)));
@@ -48,21 +51,14 @@ public abstract class EntityAttributeModificationEventMixin {
         builders.forEach((entityType, builder) ->
                 modified.put(entityType, builder.build()));
         SUPPLIERS = modified;
+        gemini$attributesPosted = true;
     }
 
     @Unique
-    @SuppressWarnings("unchecked")
     private static AttributeSupplier.Builder gemini$copyBuilder(AttributeSupplier supplier) {
         AttributeSupplier.Builder builder = new AttributeSupplier.Builder();
-        try {
-            Field field = AttributeSupplier.class.getDeclaredField("instances");
-            field.setAccessible(true);
-            Map<Holder<Attribute>, AttributeInstance> instances =
-                    (Map<Holder<Attribute>, AttributeInstance>) field.get(supplier);
-            instances.forEach((attribute, instance) -> builder.add(attribute, instance.getBaseValue()));
-        } catch (ReflectiveOperationException exception) {
-            throw new IllegalStateException("Unable to copy default entity attributes", exception);
-        }
+        ((AttributeSupplierAccessor) supplier).gemini$getInstances()
+                .forEach((attribute, instance) -> builder.add(attribute, instance.getBaseValue()));
         return builder;
     }
 }
