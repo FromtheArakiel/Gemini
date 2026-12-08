@@ -1,0 +1,48 @@
+apply plugin: 'fabric-loom'
+apply plugin: 'java-library'
+apply plugin: 'maven-publish'
+
+group = rootProject.property('group')
+version = rootProject.property('version')
+
+base {
+	archivesName = project.name.toLowerCase(Locale.ROOT)
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${rootProject.property('minecraft_version')}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${rootProject.property('loader_version')}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.property('fabric_api_version')}"
+
+	compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+	compileOnly 'org.jetbrains:annotations:24.0.1'
+
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+}
+
+def moduleVersion = project.version
+
+processResources {
+	inputs.property 'version', moduleVersion
+	filesMatching('fabric.mod.json') {
+		expand 'version': moduleVersion
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 17
+	options.encoding = 'UTF-8'
+	options.compilerArgs.addAll(['-Xlint:deprecation', '-Xlint:unchecked'])
+}
+
+test {
+	useJUnitPlatform()
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}

@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "gemini-integration",
+	"version": "${version}",
+	"name": "Gemini Integration",
+	"description": "Gemini optional mod integration discovery.",
+	"license": "GPL-3.0-only",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.arakiel.gemini.integration.GeminiIntegrationInitializer"
+		],
+		"client": [
+			"dev.arakiel.gemini.integration.GeminiIntegrationClientInitializer"
+		]
+	},
+	"depends": {
+		"gemini": ">=2.0.0",
+		"minecraft": "~1.20.1",
+		"fabric-api": "*"
+	}
+}

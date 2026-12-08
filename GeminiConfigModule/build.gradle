@@ -1,0 +1,16 @@
+apply from: rootProject.file('gradle/gemini-module.gradle')
+
+base {
+	archivesName = 'gemini-config'
+}
+
+dependencies {
+	compileOnly project(':GeminiBase')
+	compileOnly files(rootProject.file('libs/core-3.8.0.jar'))
+	compileOnly files(rootProject.file('libs/toml-3.8.0.jar'))
+	modCompileOnly 'com.terraformersmc:modmenu:7.2.2'
+
+	testImplementation project(path: ':GeminiBase', configuration: 'namedElements')
+	testImplementation files(rootProject.file('libs/core-3.8.0.jar'))
+	testImplementation files(rootProject.file('libs/toml-3.8.0.jar'))
+}

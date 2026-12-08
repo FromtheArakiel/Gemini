@@ -1,0 +1,15 @@
+apply from: rootProject.file('gradle/gemini-module.gradle')
+
+base {
+	archivesName = 'gemini-mini'
+}
+
+dependencies {
+	include project(':GeminiConfigModule')
+	include project(':GeminiNetworkModule')
+	include project(':GeminiIntegrationModule')
+	include project(':GeminiTabModule')
+
+	include files(rootProject.file('libs/core-3.8.0.jar'))
+	include files(rootProject.file('libs/toml-3.8.0.jar'))
+}
