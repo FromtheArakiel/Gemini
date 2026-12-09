@@ -14,11 +14,6 @@ import (
 	"sync"
 )
 
-var excludedModules = map[string]bool{
-	"GeminiComponentModule": true,
-	"GeminiNetworkModule":   true,
-}
-
 type classInfo struct {
 	fields  map[string]bool
 	methods map[string]map[string]bool
@@ -26,6 +21,7 @@ type classInfo struct {
 }
 
 type inspector struct {
+	root string
 	jar  string
 	mu   sync.Mutex
 	info map[string]*classInfo
@@ -64,6 +60,8 @@ func runMixinAudit(root string, args []string) error {
 	verbose := flags.Bool("verbose", false, "print every checked Mixin")
 	var requested stringList
 	flags.Var(&requested, "module", "audit one Gemini module; repeat for multiple modules")
+	var excluded stringList
+	flags.Var(&excluded, "exclude", "exclude one Gemini module; repeat for multiple modules")
 	if err := flags.Parse(args); err != nil {
 		return err
 	}
@@ -73,12 +71,13 @@ func runMixinAudit(root string, args []string) error {
 		return err
 	}
 	checker := &inspector{
+		root: root,
 		jar:  jar,
 		info: make(map[string]*classInfo),
 		code: make(map[string]string),
 	}
 	var errorsFound []string
-	modules, err := geminiModules(root, requested)
+	modules, err := geminiModules(root, requested, excluded)
 	if err != nil {
 		return err
 	}
@@ -223,7 +222,7 @@ func runMixinAudit(root string, args []string) error {
 	return nil
 }
 
-func geminiModules(root string, requested []string) ([]string, error) {
+func geminiModules(root string, requested []string, excluded []string) ([]string, error) {
 	entries, err := os.ReadDir(root)
 	if err != nil {
 		return nil, err
@@ -234,20 +233,28 @@ func geminiModules(root string, requested []string) ([]string, error) {
 			known[entry.Name()] = filepath.Join(root, entry.Name())
 		}
 	}
+	skip := make(map[string]bool)
+	for _, name := range excluded {
+		if _, exists := known[name]; !exists {
+			return nil, fmt.Errorf("unknown excluded module %q", name)
+		}
+		skip[name] = true
+	}
+	var modules []string
 	if len(requested) > 0 {
-		var selected []string
 		for _, name := range requested {
 			module, exists := known[name]
 			if !exists {
 				return nil, fmt.Errorf("unknown module %q", name)
 			}
-			selected = append(selected, module)
+			if !skip[name] {
+				modules = append(modules, module)
+			}
 		}
-		return selected, nil
+		return modules, nil
 	}
-	var modules []string
 	for _, entry := range entries {
-		if !entry.IsDir() || !strings.HasPrefix(entry.Name(), "Gemini") || excludedModules[entry.Name()] {
+		if !entry.IsDir() || !strings.HasPrefix(entry.Name(), "Gemini") || skip[entry.Name()] {
 			continue
 		}
 		modules = append(modules, filepath.Join(root, entry.Name()))
@@ -614,11 +621,20 @@ func anyClassField(checker *inspector, targets []string, field string) bool {
 func existingClasses(checker *inspector, targets []string) []string {
 	var result []string
 	for _, target := range targets {
-		if checker.class(target) != nil {
+		if checker.class(target) != nil || projectClassExists(checker.root, target) {
 			result = append(result, target)
 		}
 	}
 	return result
+}
+
+func projectClassExists(root, className string) bool {
+	if !strings.HasPrefix(className, "dev.arakiel.gemini.") {
+		return false
+	}
+	relative := filepath.FromSlash(strings.ReplaceAll(className, ".", "/")) + ".java"
+	matches, err := filepath.Glob(filepath.Join(root, "Gemini*", "src", "main", "java", relative))
+	return err == nil && len(matches) > 0
 }
 
 func constantValue(constant string) string {

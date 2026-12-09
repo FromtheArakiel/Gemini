@@ -22,5 +22,9 @@ Run:
 bin\mixin-audit.exe
 bin\mixin-audit.exe --verbose
 bin\mixin-audit.exe GeminiEventModule
-bin\mixin-audit.exe --module GeminiEventModule --module GeminiGameplayModule
+bin\mixin-audit.exe --module GeminiEventModule --module GeminiComponentModule
+bin\mixin-audit.exe --exclude GeminiNetworkModule
 ```
+
+With no module selection, every `Gemini*` module is audited. Exclusions are
+never built into the tool; pass one or more `--exclude` flags explicitly.

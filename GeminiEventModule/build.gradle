@@ -1,0 +1,12 @@
+apply from: rootProject.file('gradle/gemini-module.gradle')
+
+base {
+	archivesName = 'gemini-event-mini'
+}
+
+dependencies {
+	compileOnly project(':GeminiBase')
+
+	testImplementation project(path: ':GeminiBase', configuration: 'namedElements')
+	testImplementation 'org.mockito:mockito-core:5.12.0'
+}

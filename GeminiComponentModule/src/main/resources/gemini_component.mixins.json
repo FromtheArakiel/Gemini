@@ -1,0 +1,20 @@
+{
+	"required": true,
+	"package": "dev.arakiel.gemini.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"component.base.ComponentMixin",
+		"component.entity.BucketableMixin",
+		"component.entity.MixinEntity",
+		"component.entity.MixinEntityTrackerEntry",
+		"component.entity.MixinPlayerManager",
+		"component.entity.MixinServerPlayerEntity",
+		"component.entity.MixinServerWorld"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

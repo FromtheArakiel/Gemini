@@ -58,12 +58,14 @@ gradle.projectsEvaluated {
 
 tasks.register('verifyModuleLayout') {
 	group = 'verification'
-	description = 'Checks that the five expected Gemini modules are present.'
+	description = 'Checks that the seven expected Gemini modules are present.'
 	doLast {
 		def expected = [
 				'GeminiBase',
 				'GeminiConfigModule',
 				'GeminiNetworkModule',
+				'GeminiEventModule',
+				'GeminiComponentModule',
 				'GeminiIntegrationModule',
 				'GeminiTabModule'
 		]

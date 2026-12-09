@@ -1,0 +1,11 @@
+apply from: rootProject.file('gradle/gemini-module.gradle')
+
+base {
+	archivesName = 'gemini-component-mini'
+}
+
+dependencies {
+	compileOnly project(':GeminiBase')
+
+	testImplementation project(path: ':GeminiBase', configuration: 'namedElements')
+}

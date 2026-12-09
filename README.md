@@ -4,5 +4,8 @@ The content of this branch (Minecraft 1.20.1) is only a subset of the other main
 
 # TODO
 
-GeminiEventModule: only the required events
-GeminiComponentModule: only the enitity part
+GeminiEventModule: only the required events (ok)
+
+GeminiComponentModule: only the enitity part (ok) 
+
+check x

@@ -7,9 +7,21 @@ base {
 dependencies {
 	include project(':GeminiConfigModule')
 	include project(':GeminiNetworkModule')
+	include project(':GeminiEventModule')
+	include project(':GeminiComponentModule')
 	include project(':GeminiIntegrationModule')
 	include project(':GeminiTabModule')
 
-	include files(rootProject.file('libs/core-3.8.0.jar'))
-	include files(rootProject.file('libs/toml-3.8.0.jar'))
+	include ':core:3.8.0'
+	include ':toml:3.8.0'
+
+	modRuntimeOnly project(':GeminiConfigModule')
+	modRuntimeOnly project(':GeminiNetworkModule')
+	modRuntimeOnly project(':GeminiEventModule')
+	modRuntimeOnly project(':GeminiComponentModule')
+	modRuntimeOnly project(':GeminiIntegrationModule')
+	modRuntimeOnly project(':GeminiTabModule')
+
+	runtimeOnly ':core:3.8.0'
+	runtimeOnly ':toml:3.8.0'
 }

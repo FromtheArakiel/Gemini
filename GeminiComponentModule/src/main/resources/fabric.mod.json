@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "gemini-component",
+	"version": "${version}",
+	"name": "Gemini Component Mini",
+	"description": "Gemini Mini component infrastructure with entity support.",
+	"license": "GPL-3.0-only",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.arakiel.gemini.component.internal.base.ComponentsInternals::init",
+			"dev.arakiel.gemini.component.internal.entity.GeminiEntityComponents::init"
+		],
+		"gemini:static-components": [
+			"dev.arakiel.gemini.component.internal.token.ConditionalTokenRegistration"
+		],
+		"gemini:components": [
+			"dev.arakiel.gemini.component.internal.token.ConditionalTokenRegistration"
+		],
+		"client": [
+			"dev.arakiel.gemini.component.client.internal.entity.GeminiEntityClient::initClient"
+		]
+	},
+	"mixins": [
+		"gemini_component.mixins.json",
+		{
+			"config": "gemini_component.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"gemini": ">=2.0.0",
+		"minecraft": "~1.20.1",
+		"fabric-api": "*"
+	}
+}
