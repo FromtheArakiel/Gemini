@@ -1,5 +1,7 @@
 package dev.arakiel.gemini.mixin.event;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.arakiel.gemini.event.GeminiEvents;
 import dev.arakiel.gemini.event.block.FarmlandTrampleEvent;
 import net.minecraft.core.BlockPos;
@@ -9,18 +11,22 @@ import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FarmBlock.class)
 public abstract class FarmBlockMixin {
-    @Inject(method = "turnToDirt", at = @At("HEAD"), cancellable = true)
+    @WrapOperation(
+            method = "fallOn",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/level/block/FarmBlock;turnToDirt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"
+            )
+    )
     private static void gemini$trample(
             Entity entity,
             BlockState state,
             Level level,
             BlockPos pos,
-            CallbackInfo callback
+            Operation<Void> original
     ) {
         FarmlandTrampleEvent event = new FarmlandTrampleEvent(
                 level,
@@ -30,8 +36,8 @@ public abstract class FarmBlockMixin {
                 entity.fallDistance
         );
         GeminiEvents.post(event);
-        if (event.isCanceled()) {
-            callback.cancel();
+        if (!event.isCanceled()) {
+            original.call(entity, state, level, pos);
         }
     }
 }

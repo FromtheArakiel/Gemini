@@ -21,4 +21,6 @@ dependencies {
 
 	include ':core:3.8.0'
 	include ':toml:3.8.0'
+
+	modRuntimeOnly project(':GeminiEventModule')
 }
