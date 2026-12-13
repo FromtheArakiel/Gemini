@@ -11,14 +11,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin {
     @Inject(
-            method = "renderBg(Lnet/minecraft/client/gui/GuiGraphics;FII)V",
-            at = @At("RETURN")
+            method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderBg(Lnet/minecraft/client/gui/GuiGraphics;FII)V",
+                    shift = At.Shift.BEFORE
+            )
     )
     private void gemini$renderTabBackgrounds(
             GuiGraphics graphics,
-            float partialTick,
             int mouseX,
             int mouseY,
+            float partialTick,
             CallbackInfo callback
     ) {
         GeminiTabsClient.renderBackgrounds(
