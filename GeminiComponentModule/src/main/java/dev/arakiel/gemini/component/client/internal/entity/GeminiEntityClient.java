@@ -6,8 +6,8 @@ import dev.arakiel.gemini.component.client.internal.network.ComponentClientInter
 import dev.arakiel.gemini.component.internal.entity.GeminiEntityComponents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.multiplayer.ClientLevel;
 
-import java.util.Objects;
 import java.util.Optional;
 
 public final class GeminiEntityClient {
@@ -18,11 +18,17 @@ public final class GeminiEntityClient {
         if (FabricLoader.getInstance().isModLoaded("fabric-networking-api-v1")) {
             ComponentClientInternals.registerComponentSync(
                     GeminiEntityComponents.PACKET_ID,
-                    (payload, client) -> payload.componentKey().flatMap(key ->
-                            (Optional<? extends Component>) key.maybeGet(
-                                    Objects.requireNonNull(client.level)
-                                            .getEntity(payload.targetData())
-                            ))
+                    (payload, client) -> {
+                        ClientLevel level = client.level;
+                        if (level == null) {
+                            return Optional.empty();
+                        }
+
+                        return payload.componentKey().flatMap(key ->
+                                (Optional<? extends Component>) key.maybeGet(
+                                        level.getEntity(payload.targetData())
+                                ));
+                    }
             );
         }
 
