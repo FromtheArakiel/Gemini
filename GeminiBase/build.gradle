@@ -1,0 +1,28 @@
+apply from: rootProject.file('gradle/gemini-module.gradle')
+
+base {
+	archivesName = 'gemini-mini'
+}
+
+loom {
+	runs {
+		server {
+			runDir = rootProject.file('run')
+		}
+	}
+}
+
+dependencies {
+	include project(':GeminiConfigModule')
+	include project(':GeminiNetworkModule')
+	include project(':GeminiEventModule')
+	include project(':GeminiComponentModule')
+	include project(':GeminiIntegrationModule')
+	include project(':GeminiTabModule')
+
+	include ':core:3.8.0'
+	include ':toml:3.8.0'
+
+	runtimeOnly ':core:3.8.0'
+	runtimeOnly ':toml:3.8.0'
+}

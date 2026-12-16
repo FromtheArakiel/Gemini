@@ -1,0 +1,22 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+rootProject.name = 'gemini-mini-multimodule-26.1.2'
+
+include(
+		'GeminiBase',
+		'GeminiConfigModule',
+		'GeminiNetworkModule',
+		'GeminiEventModule',
+		'GeminiComponentModule',
+		'GeminiIntegrationModule',
+		'GeminiTabModule'
+)
