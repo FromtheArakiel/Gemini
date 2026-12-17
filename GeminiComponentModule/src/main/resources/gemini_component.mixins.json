@@ -9,7 +9,9 @@
 		"component.entity.MixinEntityTrackerEntry",
 		"component.entity.MixinPlayerManager",
 		"component.entity.MixinServerPlayerEntity",
-		"component.entity.MixinServerWorld"
+		"component.entity.MixinServerWorld",
+		"component.item.ItemStackComponentMixin",
+		"component.item.ItemStackStreamCodecMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

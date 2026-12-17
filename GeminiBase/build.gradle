@@ -17,6 +17,7 @@ dependencies {
 	include project(':GeminiNetworkModule')
 	include project(':GeminiEventModule')
 	include project(':GeminiComponentModule')
+	include project(':GeminiCapabilityModule')
 	include project(':GeminiIntegrationModule')
 	include project(':GeminiTabModule')
 

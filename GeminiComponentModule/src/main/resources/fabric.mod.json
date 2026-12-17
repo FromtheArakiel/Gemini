@@ -9,7 +9,8 @@
 	"entrypoints": {
 		"main": [
 			"dev.arakiel.gemini.component.internal.base.ComponentsInternals::init",
-			"dev.arakiel.gemini.component.internal.entity.GeminiEntityComponents::init"
+			"dev.arakiel.gemini.component.internal.entity.GeminiEntityComponents::init",
+			"dev.arakiel.gemini.component.internal.itemstack.GeminiItemStackComponents::init"
 		],
 		"gemini:static-components": [
 			"dev.arakiel.gemini.component.internal.token.ConditionalTokenRegistration"

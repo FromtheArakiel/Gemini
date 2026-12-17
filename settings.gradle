@@ -17,6 +17,7 @@ include(
 		'GeminiNetworkModule',
 		'GeminiEventModule',
 		'GeminiComponentModule',
+		'GeminiCapabilityModule',
 		'GeminiIntegrationModule',
 		'GeminiTabModule'
 )

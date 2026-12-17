@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "gemini-capability",
+	"version": "${version}",
+	"name": "Gemini Capability Mini",
+	"description": "Gemini Mini cross-mod capability discovery and storage views.",
+	"license": "GPL-3.0-only",
+	"environment": "*",
+	"depends": {
+		"gemini": ">=2.0.0",
+		"gemini-component": ">=2.0.0",
+		"minecraft": "~26.1.2",
+		"fabric-api": "*"
+	}
+}
