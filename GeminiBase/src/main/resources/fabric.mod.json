@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "gemini",
+	"version": "${version}",
+	"name": "Gemini Mini",
+	"description": "Shared foundation for the Gemini Mini library.",
+	"authors": [
+		"FromtheArakiel"
+	],
+	"license": "GPL-3.0-only",
+	"icon": "assets/gemini/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.arakiel.gemini.Gemini"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

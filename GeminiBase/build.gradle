@@ -1,0 +1,29 @@
+apply from: rootProject.file('gradle/gemini-module.gradle')
+
+base {
+	archivesName = 'gemini-mini'
+}
+
+loom {
+	runs {
+		server {
+			runDir = rootProject.file('run')
+		}
+	}
+}
+
+dependencies {
+	include project(':GeminiConfigModule')
+	include project(':GeminiNetworkModule')
+	include project(':GeminiEventModule')
+	include project(':GeminiComponentModule')
+	include project(':GeminiCapabilityModule')
+	include project(':GeminiIntegrationModule')
+	include project(':GeminiTabModule')
+
+	include 'com.electronwill.night-config:core:3.8.0'
+	include 'com.electronwill.night-config:toml:3.8.0'
+
+	runtimeOnly 'com.electronwill.night-config:core:3.8.0'
+	runtimeOnly 'com.electronwill.night-config:toml:3.8.0'
+}

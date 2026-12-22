@@ -1,0 +1,16 @@
+apply from: rootProject.file('gradle/gemini-module.gradle')
+
+base {
+	archivesName = 'gemini-config'
+}
+
+dependencies {
+	compileOnly project(':GeminiBase')
+	compileOnly 'com.electronwill.night-config:core:3.8.0'
+	compileOnly 'com.electronwill.night-config:toml:3.8.0'
+	compileOnly 'com.terraformersmc:modmenu:18.1.0-beta.2'
+
+	testImplementation project(':GeminiBase')
+	testImplementation 'com.electronwill.night-config:core:3.8.0'
+	testImplementation 'com.electronwill.night-config:toml:3.8.0'
+}
