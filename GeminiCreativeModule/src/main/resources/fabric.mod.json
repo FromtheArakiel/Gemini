@@ -4,7 +4,7 @@
 	"version": "${version}",
 	"name": "Gemini Creative",
 	"description": "Gemini creative inventory extensions.",
-	"license": "GPL-3.0-only",
+	"license": "LGPL-3.0-only",
 	"environment": "client",
 	"mixins": [
 		{

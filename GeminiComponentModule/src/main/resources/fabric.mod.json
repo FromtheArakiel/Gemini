@@ -4,7 +4,7 @@
 	"version": "${version}",
 	"name": "Gemini Component",
 	"description": "Gemini data components and lifecycle synchronization.",
-	"license": "GPL-3.0-only",
+	"license": "LGPL-3.0-only",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

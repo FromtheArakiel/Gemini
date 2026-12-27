@@ -4,7 +4,7 @@
 	"version": "${version}",
 	"name": "Gemini Locate",
 	"description": "Gemini asynchronous structure and biome location.",
-	"license": "GPL-3.0-only",
+	"license": "LGPL-3.0-only",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

@@ -4,7 +4,7 @@
 	"version": "${version}",
 	"name": "Gemini Config",
 	"description": "Gemini TOML configuration and client configuration UI.",
-	"license": "GPL-3.0-only",
+	"license": "LGPL-3.0-only",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
