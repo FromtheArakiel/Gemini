@@ -1,0 +1,104 @@
+apply plugin: 'net.fabricmc.fabric-loom'
+apply plugin: 'java-library'
+apply plugin: 'maven-publish'
+
+group = rootProject.property('group')
+version = rootProject.property('version')
+
+base {
+	archivesName = project.name.toLowerCase(Locale.ROOT)
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${rootProject.property('minecraft_version')}"
+	implementation "net.fabricmc:fabric-loader:${rootProject.property('loader_version')}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.property('fabric_api_version')}"
+
+	compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+	compileOnly 'org.jetbrains:annotations:24.0.1'
+
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+}
+
+loom {
+	mods {
+		"${project.name.toLowerCase(Locale.ROOT)}" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+def moduleVersion = project.version
+
+processResources {
+	inputs.property 'version', moduleVersion
+	filesMatching('fabric.mod.json') {
+		expand 'version': moduleVersion
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = 'UTF-8'
+	options.compilerArgs.addAll(['-Xlint:deprecation', '-Xlint:unchecked'])
+}
+
+test {
+	useJUnitPlatform()
+	jvmArgs('--sun-misc-unsafe-memory-access=allow', '--enable-native-access=ALL-UNNAMED')
+}
+
+tasks.withType(JavaExec).configureEach {
+	jvmArgs('--sun-misc-unsafe-memory-access=allow', '--enable-native-access=ALL-UNNAMED')
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.named('jar').configure {
+	doLast {
+		def jarFile = archiveFile.get().asFile
+		if (!jarFile.isFile()) {
+			return
+		}
+
+		def entries = new LinkedHashMap<String, byte[]>()
+		new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
+			zip.entries().each { entry ->
+				if (!entry.directory) {
+					zip.getInputStream(entry).withCloseable { stream ->
+						entries[entry.name] = stream.readAllBytes()
+					}
+				}
+			}
+		}
+
+		def metadata = entries['fabric.mod.json']
+		if (metadata == null) {
+			return
+		}
+
+		String normalized = new String(metadata, java.nio.charset.StandardCharsets.UTF_8)
+				.replace('\\u003e', '>')
+				.replace('\\u003d', '=')
+		entries['fabric.mod.json'] = normalized.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+
+		def temporary = new File(jarFile.parentFile, jarFile.name + '.normalized')
+		new java.util.zip.ZipOutputStream(temporary.newOutputStream()).withCloseable { output ->
+			entries.each { name, bytes ->
+				output.putNextEntry(new java.util.zip.ZipEntry(name))
+				output.write(bytes)
+				output.closeEntry()
+			}
+		}
+		java.nio.file.Files.move(
+				temporary.toPath(),
+				jarFile.toPath(),
+				java.nio.file.StandardCopyOption.REPLACE_EXISTING
+		)
+	}
+}

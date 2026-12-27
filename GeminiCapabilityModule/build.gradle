@@ -1,0 +1,13 @@
+apply from: rootProject.file('gradle/gemini-module.gradle')
+
+base {
+	archivesName = 'gemini-capability-mini'
+}
+
+dependencies {
+	compileOnly project(':GeminiBase')
+	compileOnly project(':GeminiComponentModule')
+	testImplementation project(':GeminiBase')
+	testImplementation project(':GeminiComponentModule')
+	testImplementation 'org.mockito:mockito-core:5.25.0'
+}
